@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Municipal Command Center | JanDrishti UP</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <style>
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .metric-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+      transition: transform 0.25s var(--transition-smooth);
+    }
+
+    .metric-box:hover {
+      transform: translateY(-3px);
+    }
+
+    .metric-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .metric-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 0.2rem;
+    }
+
+    .toolbar {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-select {
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .table-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.86rem;
+    }
+
+    th {
+      background: #f1f5f9;
+      padding: 0.9rem 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr {
+      transition: background 0.2s;
+    }
+
+    tr:hover {
+      background: #f8fafc;
+    }
+
+    .status-pill {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .st-hotspot { background: #fee2e2; color: #b91c1c; }
+    .st-pending { background: #fef3c7; color: #b45309; }
+    .st-resolved { background: #dcfce7; color: #15803d; }
+
+    .btn-action {
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: white;
+      transition: all 0.2s;
+    }
+
+    .btn-action.resolve {
+      background: var(--success);
+      color: white;
+      border-color: var(--success);
+    }
+
+    .btn-action.resolve:hover {
+      background: #15803d;
+    }
+
+    .btn-action.reopen:hover {
+      background: #f1f5f9;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+      <div>
+        <div class="brand-title">JanDrishti UP</div>
+        <span class="brand-subtitle">Municipal Command & Ward Action Dashboard</span>
+      </div>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link"><i class="fa-solid fa-map"></i> Citizen Map</a>
+      <a href="admin.html" class="nav-link active"><i class="fa-solid fa-shield-halved"></i> Officer Dashboard</a>
+      <a href="about.html" class="nav-link"><i class="fa-solid fa-landmark"></i> System Vision</a>
+    </nav>
+
+    <div class="badge-live"><span class="dot"></span> Officer Console</div>
+  </header>
+
+  <main class="container">
+    <div class="dashboard-header animate-card">
+      <div>
+        <h1 style="font-size: 1.55rem; color: var(--primary);">Municipal Hotspot Triage & Resolution</h1>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">Live ward-level civic telemetry synced with citizen geo-pins across Uttar Pradesh.</p>
+      </div>
+      <div style="display: flex; gap: 0.6rem;">
+        <button class="btn-secondary" onclick="handleResetDemo()" title="Restore default sample pins">
+          <i class="fa-solid fa-rotate-left"></i> Reset Demo
+        </button>
+        <button class="btn-primary" onclick="exportCSVReport()">
+          <i class="fa-solid fa-file-csv"></i> Export CSV Report
+        </button>
+      </div>
+    </div>
+
+    <div class="metrics-row">
+      <div class="metric-box animate-card delay-1">
+        <div class="metric-num" id="mTotal">0</div>
+        <div class="metric-title">Total Geo-Tagged Reports</div>
+      </div>
+      <div class="metric-box animate-card delay-2">
+        <div class="metric-num" id="mHotspots" style="color: var(--danger);">0</div>
+        <div class="metric-title">Escalated Red Hotspots</div>
+      </div>
+      <div class="metric-box animate-card delay-3">
+        <div class="metric-num" id="mResolved" style="color: var(--success);">0</div>
+        <div class="metric-title">Verified Resolutions</div>
+      </div>
+      <div class="metric-box animate-card delay-4">
+        <div class="metric-num" id="mUpvotes" style="color: var(--accent);">0</div>
+        <div class="metric-title">Citizen Verifications</div>
+      </div>
+    </div>
+
+    <div class="toolbar animate-card delay-2">
+      <div class="filter-group">
+        <select id="deptFilter" class="filter-select" onchange="renderAdminTable()">
+          <option value="all">All Municipal Departments</option>
+          <option value="pothole">PWD / Nagar Nigam (Potholes)</option>
+          <option value="garbage">Swachh Bharat Cell (Garbage)</option>
+          <option value="streetlight">UPPCL (Streetlights)</option>
+          <option value="water">Jal Nigam (Waterlogging)</option>
+        </select>
+
+        <select id="statusFilter" class="filter-select" onchange="renderAdminTable()">
+          <option value="all">All Statuses</option>
+          <option value="open">Open / Active Hotspots</option>
+          <option value="resolved">Resolved Only</option>
+        </select>
+      </div>
+      <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">
+        Sorted by Priority Score (Citizen Upvotes)
+      </span>
+    </div>
+
+    <div class="table-card animate-card delay-3">
+      <table>
+        <thead>
+          <tr>
+            <th>Priority</th>
+            <th>Department & Issue</th>
+            <th>Landmark & District</th>
+            <th>GPS Coordinates</th>
+            <th>Status</th>
+            <th>Officer Action</th>
+          </tr>
+        </thead>
+        <tbody id="adminTableBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="js/data-store.js"></script>
+  <script>
+    function renderAdminTable() {
+      const issues = getIssues();
+      const deptVal = document.getElementById('deptFilter').value;
+      const statusVal = document.getElementById('statusFilter').value;
+
+      // Update Metrics
+      document.getElementById('mTotal').textContent = issues.length;
+      document.getElementById('mHotspots').textContent = issues.filter(i => i.upvotes >= 15 && i.status !== 'Resolved').length;
+      document.getElementById('mResolved').textContent = issues.filter(i => i.status === 'Resolved').length;
+      document.getElementById('mUpvotes').textContent = issues.reduce((sum, i) => sum + i.upvotes, 0);
+
+      let filtered = issues.filter(i => {
+        const matchDept = deptVal === 'all' || i.category === deptVal;
+        const matchStatus = statusVal === 'all'
+          || (statusVal === 'resolved' && i.status === 'Resolved')
+          || (statusVal === 'open' && i.status !== 'Resolved');
+        return matchDept && matchStatus;
+      });
+
+      filtered.sort((a, b) => b.upvotes - a.upvotes);
+
+      const tbody = document.getElementById('adminTableBody');
+      tbody.innerHTML = '';
+
+      filtered.forEach(issue => {
+        const cfg = CATEGORY_CONFIG[issue.category];
+        const isResolved = issue.status === 'Resolved';
+        const isHotspot = issue.upvotes >= 15 && !isResolved;
+
+        let statusClass = 'st-pending';
+        if (isResolved) statusClass = 'st-resolved';
+        else if (isHotspot) statusClass = 'st-hotspot';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>
+            <strong style="font-size: 0.95rem; color: var(--primary);">▲ ${issue.upvotes}</strong>
+            <div style="font-size: 0.7rem; color: var(--text-muted);">verifications</div>
+          </td>
+          <td>
+            <span class="category-tag ${cfg.tagClass}">${cfg.dept}</span>
+            <div style="font-weight: 700; margin-top: 4px;">${issue.title}</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted);">${issue.desc || 'No extra notes'}</div>
+          </td>
+          <td>
+            <strong>${issue.district || 'Uttar Pradesh'}</strong>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">${issue.time}</div>
+          </td>
+          <td style="font-family: monospace; font-size: 0.8rem;">
+            ${issue.lat.toFixed(4)}, ${issue.lng.toFixed(4)}
+          </td>
+          <td>
+            <span class="status-pill ${statusClass}">${issue.status}</span>
+          </td>
+          <td>
+            <button class="btn-action ${isResolved ? 'reopen' : 'resolve'}" onclick="handleToggleResolve(${issue.id})">
+              ${isResolved ? '<i class="fa-solid fa-rotate-left"></i> Reopen' : '<i class="fa-solid fa-check"></i> Mark Resolved'}
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function handleToggleResolve(id) {
+      toggleResolveIssue(id);
+      renderAdminTable();
+    }
+
+    function handleResetDemo() {
+      resetDemoData();
+      renderAdminTable();
+    }
+
+    function exportCSVReport() {
+      const issues = getIssues();
+      const headers = ['ID', 'District', 'Category', 'Department', 'Location', 'Latitude', 'Longitude', 'Upvotes', 'Status'];
+      const rows = issues.map(i => [
+        i.id,
+        `"${i.district || 'UP'}"`,
+        i.category,
+        `"${CATEGORY_CONFIG[i.category].dept}"`,
+        `"${i.title.replace(/"/g, '""')}"`,
+        i.lat,
+        i.lng,
+        i.upvotes,
+        `"${i.status}"`
+      ]);
+
+      const csvContent = 'data:text/csv;charset=utf-8,'
+        + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+
+      const link = document.createElement('a');
+      link.setAttribute('href', encodeURI(csvContent));
+      link.setAttribute('download', `JanDrishti_UP_Hotspot_Report_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    renderAdminTable();
+  </script>
+</body>
+</html>
