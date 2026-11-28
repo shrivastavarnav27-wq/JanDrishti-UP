@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Vision & Architecture | JanDrishti UP</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <style>
+    .hero-section {
+      background: linear-gradient(135deg, var(--primary) 0%, #1e3a8a 100%);
+      color: white;
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(234, 88, 12, 0.2);
+      border: 1px solid var(--accent);
+      color: #fdba74;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      max-width: 780px;
+      margin: 0 auto 0.85rem;
+      line-height: 1.2;
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: #cbd5e1;
+      max-width: 660px;
+      margin: 0 auto 1.75rem;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .feature-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+      transition: transform 0.3s var(--transition-smooth), box-shadow 0.3s var(--transition-smooth);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(15, 41, 74, 0.08);
+    }
+
+    .icon-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #fff7ed;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .workflow-banner {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.6rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+      <div>
+        <div class="brand-title">JanDrishti UP</div>
+        <span class="brand-subtitle">Hyperlocal Civic Issue & Municipal Hotspot Portal</span>
+      </div>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link"><i class="fa-solid fa-map"></i> Citizen Map</a>
+      <a href="admin.html" class="nav-link"><i class="fa-solid fa-shield-halved"></i> Officer Dashboard</a>
+      <a href="about.html" class="nav-link active"><i class="fa-solid fa-landmark"></i> System Vision</a>
+    </nav>
+
+    <div class="badge-live"><span class="dot"></span> UP Smart City Ready</div>
+  </header>
+
+  <section class="hero-section">
+    <div class="hero-badge animate-card">Built for Uttar Pradesh Municipal Governance</div>
+    <h1 class="hero-title animate-card delay-1">Turning Citizen Street Reports into Actionable Municipal Heatmaps</h1>
+    <p class="hero-sub animate-card delay-2">
+      JanDrishti UP bridges the gap between residents and civic agencies (Nagar Nigam, PWD, UPPCL, Jal Nigam) with zero-cost open-source spatial intelligence.
+    </p>
+    <div class="animate-card delay-3" style="display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap;">
+      <a href="index.html" class="btn-primary"><i class="fa-solid fa-map-pin"></i> Launch Live Citizen Map</a>
+      <a href="admin.html" class="btn-secondary" style="background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3);"><i class="fa-solid fa-chart-line"></i> Open Officer Console</a>
+    </div>
+  </section>
+
+  <main class="container">
+    <h2 style="text-align: center; color: var(--primary); margin-bottom: 1.5rem; font-size: 1.5rem;">Why JanDrishti UP Stands Out for Municipal Bodies</h2>
+    
+    <div class="grid-3">
+      <div class="feature-card animate-card delay-1">
+        <div class="icon-circle"><i class="fa-solid fa-bullseye"></i></div>
+        <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Automated Hotspot Clustering</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">
+          Instead of drowning officers in duplicate text complaints, pins receiving 15+ local citizen verifications automatically trigger pulsing red priority zones on the map.
+        </p>
+      </div>
+
+      <div class="feature-card animate-card delay-2">
+        <div class="icon-circle"><i class="fa-solid fa-route"></i></div>
+        <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Inter-Department Auto-Routing</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">
+          Every geo-tag is immediately classified and routed to the right agency—PWD for potholes, Nagar Nigam for sanitation, UPPCL for streetlights, and Jal Nigam for drainage.
+        </p>
+      </div>
+
+      <div class="feature-card animate-card delay-3">
+        <div class="icon-circle"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+        <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Zero-Licensing-Cost Architecture</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">
+          Powered by OpenStreetMap and Leaflet.js, eliminating recurring per-map-load API bills and enabling instant rollout across all 75 districts of Uttar Pradesh.
+        </p>
+      </div>
+    </div>
+
+    <h2 style="text-align: center; color: var(--primary); margin-bottom: 1.25rem; font-size: 1.4rem;">End-to-End Civic Resolution Lifecycle</h2>
+    <div class="workflow-banner animate-card delay-4">
+      <div>
+        <div class="step-num">1</div>
+        <h4 style="font-size: 0.95rem; margin-bottom: 0.3rem;">Citizen Drops Pin</h4>
+        <p style="font-size: 0.8rem; color: var(--text-muted);">Resident taps exact street GPS spot and attaches photo proof.</p>
+      </div>
+      <div>
+        <div class="step-num">2</div>
+        <h4 style="font-size: 0.95rem; margin-bottom: 0.3rem;">Community Verifies</h4>
+        <p style="font-size: 0.8rem; color: var(--text-muted);">Neighbors upvote nearby pins, elevating chronic spots into Red Hotspots.</p>
+      </div>
+      <div>
+        <div class="step-num">3</div>
+        <h4 style="font-size: 0.95rem; margin-bottom: 0.3rem;">Ward Officer Triages</h4>
+        <p style="font-size: 0.8rem; color: var(--text-muted);">Officials filter by department and export CSV work orders.</p>
+      </div>
+      <div>
+        <div class="step-num">4</div>
+        <h4 style="font-size: 0.95rem; margin-bottom: 0.3rem;">Transparent Closure</h4>
+        <p style="font-size: 0.8rem; color: var(--text-muted);">Resolved pins turn green on the public map, building civic trust.</p>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
